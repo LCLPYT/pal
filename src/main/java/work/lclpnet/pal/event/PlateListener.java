@@ -291,7 +291,7 @@ public class PlateListener implements HookListenerModule {
         Vec3 velocity = player.getDeltaMovement();
         velocity = new Vec3(velocity.x(), amount, velocity.z());
         VelocityModifier.setVelocity(player, velocity);
-        player.hurtMarked = true;
+        player.syncVelocity = true;
         player.needsSync = true;
 
         preventFallDamageOnce(player);
