@@ -3,8 +3,6 @@ package work.lclpnet.pal.util;
 import org.jetbrains.annotations.NotNull;
 
 import javax.imageio.ImageIO;
-import javax.inject.Inject;
-import javax.inject.Named;
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.AffineTransformOp;
@@ -22,8 +20,7 @@ public class ImageManager {
 
     private final Path directory;
 
-    @Inject
-    public ImageManager(@Named("imagesPath") Path directory) {
+    public ImageManager(Path directory) {
         this.directory = directory;
     }
 

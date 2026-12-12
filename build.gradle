@@ -49,12 +49,6 @@ dependencies {
     compileOnly(libs.jetbrains.annotations)
     implementation(libs.json)
 
-    implementation(libs.dagger)
-    include(libs.dagger)
-
-    include(libs.javax.inject)
-    annotationProcessor(libs.dagger.compiler)
-
     // bundle these dependencies
     implementation(libs.json.config4j)
     include(libs.json.config4j)

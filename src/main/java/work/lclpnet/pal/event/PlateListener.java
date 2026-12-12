@@ -43,7 +43,6 @@ import work.lclpnet.pal.config.PalConfig;
 import work.lclpnet.pal.util.ContraptionService;
 import work.lclpnet.pal.util.MarkerConfigurator;
 
-import javax.inject.Inject;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -65,7 +64,6 @@ public class PlateListener implements HookListenerModule {
     private final MarkerConfigurator markerConfigurator;
     private final ContraptionService contraptionService;
 
-    @Inject
     public PlateListener(PalConfig config, Scheduler scheduler, Translations translations, MarkerConfigurator markerConfigurator,
                          ContraptionService contraptionService) {
         this.config = config;

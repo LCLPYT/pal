@@ -31,7 +31,6 @@ import work.lclpnet.kibu.translate.Translations;
 import work.lclpnet.kibu.translate.text.TextTranslatable;
 import work.lclpnet.kibu.translate.util.LocaleUtil;
 
-import javax.inject.Inject;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Arrays;
@@ -53,7 +52,6 @@ public class MarkerConfigurator {
 
     private final Translations translations;
 
-    @Inject
     public MarkerConfigurator(Translations translations) {
         this.translations = translations;
     }

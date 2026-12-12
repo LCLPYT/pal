@@ -18,7 +18,6 @@ import work.lclpnet.kibu.cmd.type.KibuCommand;
 import work.lclpnet.kibu.translate.text.RootText;
 import work.lclpnet.pal.service.CommandService;
 
-import javax.inject.Inject;
 import java.util.Collection;
 import java.util.List;
 
@@ -30,7 +29,6 @@ public class SpeedCommand implements KibuCommand {
 
     private final CommandService commandService;
 
-    @Inject
     public SpeedCommand(CommandService commandService) {
         this.commandService = commandService;
     }

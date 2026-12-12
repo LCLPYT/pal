@@ -20,7 +20,6 @@ import work.lclpnet.kibu.translate.Translations;
 import work.lclpnet.kibu.translate.text.RootText;
 import work.lclpnet.pal.service.CommandService;
 
-import javax.inject.Inject;
 
 import static work.lclpnet.kibu.translate.text.FormatWrapper.styled;
 
@@ -29,7 +28,6 @@ public class ChestCommand implements KibuCommand {
     private static final Component containerName = Component.translatable("container.enderchest");
     private final CommandService commandService;
 
-    @Inject
     public ChestCommand(CommandService commandService) {
         this.commandService = commandService;
     }

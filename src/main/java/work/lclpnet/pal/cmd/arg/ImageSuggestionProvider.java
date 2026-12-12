@@ -9,8 +9,6 @@ import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.server.MinecraftServer;
 import org.slf4j.Logger;
 
-import javax.inject.Inject;
-import javax.inject.Named;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -21,8 +19,7 @@ public class ImageSuggestionProvider implements ServerOnlyCustomSuggestion {
     private final Path path;
     private final Logger logger;
 
-    @Inject
-    public ImageSuggestionProvider(@Named("imagesPath") Path path, Logger logger) {
+    public ImageSuggestionProvider(Path path, Logger logger) {
         this.path = path;
         this.logger = logger;
     }

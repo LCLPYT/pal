@@ -10,10 +10,7 @@ import work.lclpnet.kibu.translate.Translations;
 import work.lclpnet.kibu.translate.text.RootText;
 import work.lclpnet.pal.cmd.TranslatedCommandExceptionType;
 
-import javax.inject.Inject;
-import javax.inject.Singleton;
 
-@Singleton
 public class CommandService {
 
     private final Translations translations;
@@ -28,7 +25,6 @@ public class CommandService {
             invalidIntException;
     private MinecraftServer server = null;
 
-    @Inject
     public CommandService(Translations translations) {
         this.translations = translations;
         this.requiresLivingException = new TranslatedCommandExceptionType("pal.permissions.requires.living");

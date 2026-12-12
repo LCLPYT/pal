@@ -30,7 +30,6 @@ import work.lclpnet.pal.util.ImageManager;
 import work.lclpnet.pal.util.ImageMode;
 import work.lclpnet.pal.util.MapSizes;
 
-import javax.inject.Inject;
 import java.awt.image.BufferedImage;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -47,7 +46,6 @@ public class ImageMapCommand implements KibuCommand {
     private final ImageManager imageManager;
     private final CommandService commandService;
 
-    @Inject
     public ImageMapCommand(ImageSuggestionProvider imageSuggestions, ImageManager imageManager, CommandService commandService) {
         this.imageSuggestions = imageSuggestions;
         this.imageManager = imageManager;

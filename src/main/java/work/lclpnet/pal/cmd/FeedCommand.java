@@ -16,7 +16,6 @@ import work.lclpnet.kibu.translate.Translations;
 import work.lclpnet.kibu.translate.text.RootText;
 import work.lclpnet.pal.service.CommandService;
 
-import javax.inject.Inject;
 
 import static work.lclpnet.kibu.translate.text.FormatWrapper.styled;
 
@@ -24,7 +23,6 @@ public class FeedCommand implements KibuCommand {
 
     private final CommandService commandService;
 
-    @Inject
     public FeedCommand(CommandService commandService) {
         this.commandService = commandService;
     }

@@ -9,19 +9,13 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 
-import javax.inject.Inject;
-import javax.inject.Singleton;
 import java.util.function.Predicate;
 
 import static java.lang.Math.abs;
 import static java.lang.Math.max;
 import static net.minecraft.util.Mth.floor;
 
-@Singleton
 public class ContraptionService {
-
-    @Inject
-    public ContraptionService() {}
 
     public boolean isBoosterPlate(BlockGetter world, BlockPos pos) {
         return world.getBlockState(pos).is(Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE) && world.getBlockState(pos.below()).is(Blocks.GOLD_BLOCK);

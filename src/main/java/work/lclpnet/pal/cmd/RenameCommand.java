@@ -22,14 +22,12 @@ import work.lclpnet.kibu.cmd.type.KibuCommand;
 import work.lclpnet.pal.service.CommandService;
 import work.lclpnet.pal.service.FormattingService;
 
-import javax.inject.Inject;
 
 public class RenameCommand implements KibuCommand {
 
     private final CommandService commandService;
     private final FormattingService formattingService;
 
-    @Inject
     public RenameCommand(CommandService commandService, FormattingService formattingService) {
         this.commandService = commandService;
         this.formattingService = formattingService;

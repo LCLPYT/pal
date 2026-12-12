@@ -13,13 +13,11 @@ import work.lclpnet.kibu.cmd.type.CommandRegistrar;
 import work.lclpnet.kibu.cmd.type.KibuCommand;
 import work.lclpnet.pal.service.FormattingService;
 
-import javax.inject.Inject;
 
 public class SayTextCommand implements KibuCommand {
 
     private final FormattingService formattingService;
 
-    @Inject
     public SayTextCommand(FormattingService formattingService) {
         this.formattingService = formattingService;
     }

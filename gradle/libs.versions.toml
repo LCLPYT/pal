@@ -8,8 +8,6 @@ java = "25"
 fantasy = "0.8.4+26.4"
 jetbrains-annotations = "24.1.0"
 json = "20231013"
-dagger = "2.46.1"
-javax-inject = "1"
 json-config4j = "1.0.0"
 junit-jupiter = "5.8.1"
 image-comparison = "4.4.0"
@@ -30,9 +28,6 @@ fabric-loader-junit = { module = "net.fabricmc:fabric-loader-junit", version.ref
 fantasy = { module = "xyz.nucleoid:fantasy", version.ref = "fantasy" }
 jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
 json = { module = "org.json:json", version.ref = "json" }
-dagger = { module = "com.google.dagger:dagger", version.ref = "dagger" }
-dagger-compiler = { module = "com.google.dagger:dagger-compiler", version.ref = "dagger" }
-javax-inject = { module = "javax.inject:javax.inject", version.ref = "javax-inject" }
 json-config4j = { module = "work.lclpnet:json-config4j", version.ref = "json-config4j" }
 kibu = { module = "work.lclpnet.mods.kibu:kibu", version.ref = "kibu" }
 kibu-world-api = { module = "work.lclpnet.mods.kibu:kibu-world-api", version.ref = "kibu-world-api" }

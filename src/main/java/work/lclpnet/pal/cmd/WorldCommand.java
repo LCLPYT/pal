@@ -23,7 +23,6 @@ import work.lclpnet.kibu.translate.text.RootText;
 import work.lclpnet.pal.cmd.arg.LevelSuggestionProvider;
 import work.lclpnet.pal.service.CommandService;
 
-import javax.inject.Inject;
 import java.util.Set;
 
 import static work.lclpnet.kibu.translate.text.FormatWrapper.styled;
@@ -32,7 +31,6 @@ public class WorldCommand implements KibuCommand {
 
     private final CommandService commandService;
 
-    @Inject
     public WorldCommand(CommandService commandService) {
         this.commandService = commandService;
     }

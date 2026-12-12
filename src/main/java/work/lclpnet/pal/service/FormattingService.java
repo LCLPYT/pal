@@ -6,17 +6,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 import org.jetbrains.annotations.Nullable;
 
-import javax.inject.Inject;
-import javax.inject.Singleton;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
-@Singleton
 public class FormattingService {
-
-    @Inject
-    public FormattingService() {}
 
     public MutableComponent parseText(String string, char formatChar) {
         String[] parts = string.split(Pattern.quote(String.valueOf(formatChar)));

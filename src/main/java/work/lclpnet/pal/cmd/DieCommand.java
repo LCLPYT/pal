@@ -15,7 +15,6 @@ import work.lclpnet.kibu.cmd.type.KibuCommand;
 import work.lclpnet.kibu.translate.text.RootText;
 import work.lclpnet.pal.service.CommandService;
 
-import javax.inject.Inject;
 
 import static work.lclpnet.kibu.translate.text.FormatWrapper.styled;
 
@@ -23,7 +22,6 @@ public class DieCommand implements KibuCommand {
 
     private final CommandService commandService;
 
-    @Inject
     public DieCommand(CommandService commandService) {
         this.commandService = commandService;
     }
