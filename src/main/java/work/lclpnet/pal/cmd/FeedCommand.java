@@ -6,6 +6,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.ChatFormatting;
@@ -35,7 +36,7 @@ public class FeedCommand implements KibuCommand {
 
     private LiteralArgumentBuilder<CommandSourceStack> command() {
         return Commands.literal("feed")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .executes(this::feedSelf)
                 .then(Commands.argument("players", EntityArgument.players())
                         .executes(this::feed));

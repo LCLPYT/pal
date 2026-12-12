@@ -9,6 +9,7 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.MenuConstructor;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
@@ -40,7 +41,7 @@ public class ChestCommand implements KibuCommand {
 
     private LiteralArgumentBuilder<CommandSourceStack> command() {
         return Commands.literal("chest")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .executes(this::ownChest)
                 .then(Commands.argument("player", EntityArgument.player())
                         .executes(this::targetChest));
@@ -56,7 +57,7 @@ public class ChestCommand implements KibuCommand {
 
     private void openChestOf(ServerPlayer player, ServerPlayer target) {
         PlayerEnderChestContainer chestInventory = target.getEnderChestInventory();
-        MenuConstructor baseFactory = (syncId, inventory, p) -> ChestMenu.threeRows(syncId, inventory, chestInventory);
+        MenuConstructor baseFactory = (syncId, inventory, _) -> ChestMenu.threeRows(syncId, inventory, chestInventory);
         player.openMenu(new SimpleMenuProvider(baseFactory, containerName));
 
         Translations translations = commandService.getTranslations();

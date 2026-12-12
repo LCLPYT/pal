@@ -1,6 +1,6 @@
 package work.lclpnet.pal.cmd;
 
-import com.mojang.brigadier.arguments.FloatArgumentType;
+import net.minecraft.commands.arguments.FloatArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -9,6 +9,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.ChatFormatting;
@@ -41,9 +42,9 @@ public class SpeedCommand implements KibuCommand {
 
     private LiteralArgumentBuilder<CommandSourceStack> command() {
         return Commands.literal("speed")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("set")
-                        .then(Commands.argument("speed", FloatArgumentType.floatArg(-1f, 5))
+                        .then(Commands.argument("speed", FloatArgument.floatArg(-1f, 5))
                                 .executes(this::modifySpeedSelf)
                                 .then(Commands.literal("walk")
                                         .executes(ctx -> modifySpeedSelf(ctx, TYPE_WALK))
@@ -74,7 +75,7 @@ public class SpeedCommand implements KibuCommand {
     }
 
     private int modifySpeedSelf(CommandContext<CommandSourceStack> ctx, int type) throws CommandSyntaxException {
-        float value = FloatArgumentType.getFloat(ctx, "speed");
+        float value = FloatArgument.getFloat(ctx, "speed");
         ServerPlayer player = ctx.getSource().getPlayerOrException();
 
         return modifySpeedOf(ctx, type, List.of(player), value);
@@ -82,7 +83,7 @@ public class SpeedCommand implements KibuCommand {
 
     private int modifySpeedOther(CommandContext<CommandSourceStack> ctx, int type) throws CommandSyntaxException {
         var players = EntityArgument.getPlayers(ctx, "players");
-        float value = FloatArgumentType.getFloat(ctx, "speed");
+        float value = FloatArgument.getFloat(ctx, "speed");
 
         return modifySpeedOf(ctx, type, players, value);
     }

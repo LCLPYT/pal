@@ -1,12 +1,16 @@
 package work.lclpnet.pal.cmd;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,12 +57,12 @@ public class ImageMapCommand implements KibuCommand {
     @Override
     public void register(CommandRegistrar registrar) {
         registrar.registerCommand(literal("imagemap")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(argument("image", StringArgumentType.string())
-                        .suggests(imageSuggestions)
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                .then(argument("image", StringArgument.string())
+                        .suggests(SuggestionProviders.serverOnly(imageSuggestions))
                         .executes(this::doSimple)
-                        .then(argument("sizes", StringArgumentType.word())
-                                .suggests(this::suggestSizes)
+                        .then(argument("sizes", StringArgument.word())
+                                .suggests(SuggestionProviders.serverOnly(this::suggestSizes))
                                 .executes(ctx -> doSizes(ctx, ImageMode.MATCH))
                                 .then(literal("match")
                                         .executes(ctx -> doSizes(ctx, ImageMode.MATCH)))
@@ -68,7 +72,7 @@ public class ImageMapCommand implements KibuCommand {
 
     private int doSimple(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
-        String name = StringArgumentType.getString(ctx, "image");
+        String name = StringArgument.getString(ctx, "image");
 
         loadImageAndDo(player, name, image -> giveMaps(image, player, new MapSizes(1, 1), ImageMode.MATCH));
 
@@ -77,8 +81,8 @@ public class ImageMapCommand implements KibuCommand {
 
     private int doSizes(CommandContext<CommandSourceStack> ctx, ImageMode mode) throws CommandSyntaxException {
         CommandSourceStack source = ctx.getSource();
-        String name = StringArgumentType.getString(ctx, "image");
-        MapSizes sizes = parseSizes(source, StringArgumentType.getString(ctx, "sizes"));
+        String name = StringArgument.getString(ctx, "image");
+        MapSizes sizes = parseSizes(source, StringArgument.getString(ctx, "sizes"));
 
         ServerPlayer player = source.getPlayerOrException();
 
@@ -136,7 +140,7 @@ public class ImageMapCommand implements KibuCommand {
         }
     }
 
-    private CompletableFuture<Suggestions> suggestSizes(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
+    private CompletableFuture<Suggestions> suggestSizes(MinecraftServer server, CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
         return builder.suggest("1x1").suggest("2x2").suggest("2x1").buildFuture();
     }
 

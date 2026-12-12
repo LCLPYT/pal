@@ -8,6 +8,8 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
@@ -42,10 +44,10 @@ public class WorldCommand implements KibuCommand {
 
     private LiteralArgumentBuilder<CommandSourceStack> command() {
         var node = Commands.literal("world")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("tp")
                         .then(Commands.argument("world", IdentifierArgument.id())
-                                .suggests(new LevelSuggestionProvider())
+                                .suggests(SuggestionProviders.serverOnly(new LevelSuggestionProvider()))
                                 .executes(this::teleportSelf)
                                 .then(Commands.argument("entities", EntityArgument.entities())
                                         .executes(this::teleport))));

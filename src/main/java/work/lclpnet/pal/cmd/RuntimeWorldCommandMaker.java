@@ -1,12 +1,14 @@
 package work.lclpnet.pal.cmd;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.HoverEvent;
@@ -45,29 +47,29 @@ public class RuntimeWorldCommandMaker {
         var levelTypeProvider = new LevelTypeSuggestionProvider();
 
         node.then(Commands.literal("create")
-                        .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS))
                         .then(Commands.literal("temporary")
                                 .then(Commands.argument("type", IdentifierArgument.id())
-                                        .suggests(levelTypeProvider)
+                                        .suggests(SuggestionProviders.serverOnly(levelTypeProvider))
                                         .executes(this::createTemporaryLevel)
-                                        .then(Commands.argument("seed", StringArgumentType.greedyString())
+                                        .then(Commands.argument("seed", StringArgument.greedyString())
                                                 .executes(this::createTemporaryLevelSeed))))
                         .then(Commands.literal("persistent")
                                 .then(Commands.argument("id", IdentifierArgument.id())
                                         .then(Commands.argument("type", IdentifierArgument.id())
-                                                .suggests(levelTypeProvider)
+                                                .suggests(SuggestionProviders.serverOnly(levelTypeProvider))
                                                 .executes(this::createPersistentLevel)
-                                                .then(Commands.argument("seed", StringArgumentType.greedyString())
+                                                .then(Commands.argument("seed", StringArgument.greedyString())
                                                         .executes(this::createPersistentLevelSeed))))))
                 .then(Commands.literal("unload")
-                        .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS))
                         .then(Commands.argument("world", IdentifierArgument.id())
-                                .suggests(new LevelSuggestionProvider(this::isRuntimeLevel))
+                                .suggests(SuggestionProviders.serverOnly(new LevelSuggestionProvider(this::isRuntimeLevel)))
                                 .executes(this::unload)))
                 .then(Commands.literal("load")
-                        .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS))
                         .then(Commands.argument("id", IdentifierArgument.id())
-                                .suggests(new PersistentLevelSuggestionProvider())
+                                .suggests(SuggestionProviders.serverOnly(new PersistentLevelSuggestionProvider()))
                                 .executes(this::loadPersistentLevel)));
     }
 
@@ -85,7 +87,7 @@ public class RuntimeWorldCommandMaker {
     }
 
     private int createTemporaryLevelSeed(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        String seed = StringArgumentType.getString(ctx, "seed");
+        String seed = StringArgument.getString(ctx, "seed");
         MinecraftServer server = ctx.getSource().getServer();
 
         return createRuntimeLevel(ctx, seed, levelConfig -> Fantasy.get(server).openTemporaryLevel(levelConfig));
@@ -102,7 +104,7 @@ public class RuntimeWorldCommandMaker {
 
     private int createPersistentLevelSeed(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         Identifier id = IdentifierArgument.getId(ctx, "id");
-        String seed = StringArgumentType.getString(ctx, "seed");
+        String seed = StringArgument.getString(ctx, "seed");
         MinecraftServer server = ctx.getSource().getServer();
 
         validateIdentifier(ctx, id);

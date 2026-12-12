@@ -1,10 +1,11 @@
 package work.lclpnet.pal.cmd;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.arguments.ComponentArgument;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import work.lclpnet.kibu.cmd.type.CommandFactory;
@@ -30,17 +31,17 @@ public class SayTextCommand implements KibuCommand {
 
     private CommandFactory<CommandSourceStack> command() {
         return ctx -> Commands.literal("saytext")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("text")
-                        .then(Commands.argument("message", ComponentArgument.textComponent(ctx.registryAccess()))
+                        .then(Commands.argument("message", ComponentArgument.textComponent())
                                 .executes(this::sayText)))
                 .then(Commands.literal("string")
-                        .then(Commands.argument("message", StringArgumentType.greedyString())
+                        .then(Commands.argument("message", StringArgument.greedyString())
                                 .executes(this::sayString)));
     }
 
     private int sayString(CommandContext<CommandSourceStack> ctx) {
-        String str = StringArgumentType.getString(ctx, "message");
+        String str = StringArgument.getString(ctx, "message");
         Component text = formattingService.parseText(str, '&');
 
         broadcast(ctx.getSource(), text);
