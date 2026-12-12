@@ -13,7 +13,7 @@ javax-inject = "1"
 json-config4j = "1.0.0"
 junit-jupiter = "5.8.1"
 image-comparison = "4.4.0"
-kibu = "0.161.0+26.4"
+kibu = "0.161.1+26.4"
 kibu-world-api = "0.10.0+26.4"
 
 [plugins]
